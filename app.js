@@ -1,4 +1,4 @@
-const races = [
+let races = [
   {
     round: 1,
     name: "Australian GP",
@@ -288,6 +288,10 @@ function buildMonthOptions() {
     new Set(races.map((race) => toDate(race.start).getMonth()))
   ).sort((a, b) => a - b);
 
+  monthEl.querySelectorAll("option:not([value=\"all\"])").forEach((el) => {
+    el.remove();
+  });
+
   months.forEach((month) => {
     const date = new Date(2026, month, 1);
     const option = document.createElement("option");
@@ -405,10 +409,28 @@ function filterRaces() {
   updateHero(today);
 }
 
-buildMonthOptions();
-filterRaces();
+async function loadRaces() {
+  try {
+    const response = await fetch("/api/races", { cache: "no-store" });
+    if (!response.ok) throw new Error("Failed to load races");
+    const data = await response.json();
+    if (Array.isArray(data.races) && data.races.length > 0) {
+      races = data.races;
+    }
+  } catch (error) {
+    console.warn("Using static race data.", error);
+  }
+}
 
-[searchEl, monthEl, statusEl, sprintOnlyEl].forEach((el) => {
-  el.addEventListener("input", filterRaces);
-  el.addEventListener("change", filterRaces);
-});
+async function init() {
+  await loadRaces();
+  buildMonthOptions();
+  filterRaces();
+
+  [searchEl, monthEl, statusEl, sprintOnlyEl].forEach((el) => {
+    el.addEventListener("input", filterRaces);
+    el.addEventListener("change", filterRaces);
+  });
+}
+
+init();
