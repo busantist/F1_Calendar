@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>F1 2026 레이스 캘린더</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">2026 FIA Formula One World Championship</p>
+        <h1>F1 2026 레이스 캘린더</h1>
+        <p class="sub">공식 일정 기준으로 정리한 24라운드 전체 일정. 검색/필터로 빠르게 찾으세요.</p>
+        <div class="hero-meta">
+          <div class="pill" id="nextRace">다음 레이스 계산 중...</div>
+          <div class="pill" id="seasonProgress">시즌 진행률 계산 중...</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="controls">
+        <input id="search" type="search" placeholder="국가, 도시, 서킷, GP 이름 검색" />
+        <select id="month">
+          <option value="all">모든 월</option>
+        </select>
+        <select id="status">
+          <option value="all">전체 상태</option>
+          <option value="upcoming">예정</option>
+          <option value="live">진행 중</option>
+          <option value="past">종료</option>
+        </select>
+        <label class="checkbox">
+          <input id="sprintOnly" type="checkbox" />
+          스프린트 주말만 보기
+        </label>
+      </section>
+
+      <section class="summary" id="summary"></section>
+
+      <section class="grid" id="raceGrid"></section>
+    </main>
+
+    <footer class="footer">
+      <p>데이터 기준: Formula 1 공식 2026 캘린더</p>
+      <p>업데이트가 있으면 일정이 변경될 수 있습니다.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
